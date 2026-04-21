@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: auto 320px;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.game-panel {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+canvas {
+  image-rendering: pixelated;
+  background: #111827;
+  display: block;
+}
+
+.hud {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hud h1,
+.hud h2 {
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  background: #1e293b;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.preview-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+#status {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #1e293b;
+  margin: 0;
+}
+
+.controls {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
