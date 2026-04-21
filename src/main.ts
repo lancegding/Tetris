@@ -26,6 +26,9 @@ const renderer = new Renderer({
 });
 
 bindControls((action) => {
+  if (action.type === "restart") {
+    accumulator = 0;
+  }
   const prevHigh = engine.getState().highScore;
   const next = engine.dispatch(action);
   renderer.render(next);
@@ -40,16 +43,18 @@ let accumulator = 0;
 function frame(now: number): void {
   const dt = now - last;
   last = now;
-  accumulator += dt;
 
-  const step = engine.getGravityMs();
-  while (accumulator >= step) {
-    const prevHigh = engine.getState().highScore;
-    const next = engine.dispatch({ type: "tick" });
-    if (next.highScore !== prevHigh) {
-      saveHighScore(next.highScore);
+  if (engine.getState().phase === "playing") {
+    accumulator += dt;
+    const step = engine.getGravityMs();
+    while (accumulator >= step) {
+      const prevHigh = engine.getState().highScore;
+      const next = engine.dispatch({ type: "tick" });
+      if (next.highScore !== prevHigh) {
+        saveHighScore(next.highScore);
+      }
+      accumulator -= step;
     }
-    accumulator -= step;
   }
 
   renderer.render(engine.getState());

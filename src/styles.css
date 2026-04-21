@@ -63,6 +63,18 @@ canvas {
   margin: 0;
 }
 
+#status.is-paused {
+  background: #422006;
+  color: #fde68a;
+  border: 1px solid #ca8a04;
+}
+
+#status.is-game-over {
+  background: #450a0a;
+  color: #fecaca;
+  border: 1px solid #991b1b;
+}
+
 .controls {
   margin: 0;
   font-size: 0.875rem;

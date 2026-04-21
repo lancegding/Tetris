@@ -41,7 +41,9 @@ export class Renderer {
     this.refs.linesEl.textContent = String(state.scoreState.lines);
     this.refs.highScoreEl.textContent = String(state.highScore);
     this.refs.statusEl.textContent =
-      state.phase === "playing" ? "Playing" : state.phase === "paused" ? "Paused" : "Game Over";
+      state.phase === "playing" ? "Playing" : state.phase === "paused" ? "Paused — press P to resume" : "Game Over";
+    this.refs.statusEl.className =
+      state.phase === "paused" ? "is-paused" : state.phase === "gameOver" ? "is-game-over" : "";
   }
 
   private drawBoard(board: Board, state: GameState): void {
@@ -61,6 +63,21 @@ export class Renderer {
       if (cell.y >= 0) {
         this.drawCell(ctx, cell.x, cell.y, state.activePiece.type);
       }
+    }
+
+    if (state.phase === "paused") {
+      const w = this.refs.boardCanvas.width;
+      const h = this.refs.boardCanvas.height;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 22px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("PAUSED", w / 2, h / 2 - 12);
+      ctx.font = "14px system-ui, sans-serif";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("Press P to continue", w / 2, h / 2 + 14);
     }
   }
 
