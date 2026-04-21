@@ -45,3 +45,5 @@ Browser-based Tetris built with TypeScript and a deterministic game engine.
 - Score/level/lines update correctly on 1/2/3/4-line clears.
 - Pause blocks gameplay ticks and restart resets game state.
 - High score persists after reloading the page.
+# Project-1
+# Project-1
